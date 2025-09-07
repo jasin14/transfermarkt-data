@@ -162,3 +162,8 @@ cython_debug/
 
 # Vercel
 .vercel/
+
+# Data saving directory
+/data/
+/cache/
+/scraped_data/

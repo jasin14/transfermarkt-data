@@ -11,11 +11,13 @@ from app.services.players.profile import TransfermarktPlayerProfile
 from app.services.players.search import TransfermarktPlayerSearch
 from app.services.players.stats import TransfermarktPlayerStats
 from app.services.players.transfers import TransfermarktPlayerTransfers
+from app.utils.decorators import save_response_data
 
 router = APIRouter()
 
 
 @router.get("/search/{player_name}", response_model=schemas.PlayerSearch, response_model_exclude_none=True)
+@save_response_data("players/search")
 def search_players(player_name: str, page_number: Optional[int] = 1):
     tfmkt = TransfermarktPlayerSearch(query=player_name, page_number=page_number)
     found_players = tfmkt.search_players()
@@ -23,6 +25,7 @@ def search_players(player_name: str, page_number: Optional[int] = 1):
 
 
 @router.get("/{player_id}/profile", response_model=schemas.PlayerProfile, response_model_exclude_none=True)
+@save_response_data("players/profile")
 def get_player_profile(player_id: str):
     tfmkt = TransfermarktPlayerProfile(player_id=player_id)
     player_info = tfmkt.get_player_profile()
@@ -30,6 +33,7 @@ def get_player_profile(player_id: str):
 
 
 @router.get("/{player_id}/market_value", response_model=schemas.PlayerMarketValue, response_model_exclude_none=True)
+@save_response_data("players/market_value")
 def get_player_market_value(player_id: str):
     tfmkt = TransfermarktPlayerMarketValue(player_id=player_id)
     player_market_value = tfmkt.get_player_market_value()
@@ -37,6 +41,7 @@ def get_player_market_value(player_id: str):
 
 
 @router.get("/{player_id}/transfers", response_model=schemas.PlayerTransfers, response_model_exclude_none=True)
+@save_response_data("players/transfers")
 def get_player_transfers(player_id: str):
     tfmkt = TransfermarktPlayerTransfers(player_id=player_id)
     player_market_value = tfmkt.get_player_transfers()
@@ -44,6 +49,7 @@ def get_player_transfers(player_id: str):
 
 
 @router.get("/{player_id}/jersey_numbers", response_model=schemas.PlayerJerseyNumbers, response_model_exclude_none=True)
+@save_response_data("players/jersey_numbers")
 def get_player_jersey_numbers(player_id: str):
     tfmkt = TransfermarktPlayerJerseyNumbers(player_id=player_id)
     player_jerseynumbers = tfmkt.get_player_jersey_numbers()
